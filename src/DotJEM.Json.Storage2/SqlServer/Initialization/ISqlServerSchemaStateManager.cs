@@ -1,7 +1,5 @@
 ﻿using System.Data;
-using System.Data.SqlClient;
-using System.Xml.Linq;
-using Dapper;
+using Microsoft.Data.SqlClient;
 
 namespace DotJEM.Json.Storage2.SqlServer.Initialization;
 
@@ -96,6 +94,8 @@ public class SqlServerAreaStateManager : ISqlServerSchemaStateManager
         //await using SqlTransaction transaction = connection.BeginTransaction(IsolationLevel.ReadUncommitted);
 
         using SqlConnection connection = connectionFactory.Create();
+        await connection.OpenAsync().ConfigureAwait(false);
+
         using SqlTransaction transaction = connection.BeginTransaction(IsolationLevel.ReadUncommitted);
         await Execute(dataTableCommandText, connection, transaction);
         await Execute(logTableCommandText, connection, transaction);

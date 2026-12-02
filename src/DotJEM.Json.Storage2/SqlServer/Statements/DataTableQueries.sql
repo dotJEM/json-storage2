@@ -79,7 +79,7 @@ UPDATE [@{schema}].[@{area_name}.data]
    SET [Version] = [Version] + 1
       ,[Updated] = @timestamp
 	  ,[UpdatedBy] = @user
-      ,[Meta] = @dmeta
+      ,[Meta] = @meta
       ,[Data] = @data
 	  OUTPUT 'U', INSERTED.[Id], INSERTED.[Version], @timestamp, @user, INSERTED.[Meta], INSERTED.[Data]
 		INTO [@{schema}].[@{area_name}.log]([Event], [Id], [Version], [Time], [User], [Meta], [Data])

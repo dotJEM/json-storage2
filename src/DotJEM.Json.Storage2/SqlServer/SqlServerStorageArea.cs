@@ -123,6 +123,7 @@ public class SqlServerStorageArea<TJson> : IStorageArea<TJson>
             ("contentType", obj.ContentType),
             ("timestamp", timeStamp),
             ("user", userName),
+            ("meta", obj.Meta != null ? context.JsonConverter.ToString(obj.Meta, false) : "{}"),
             ("data", context.JsonConverter.ToString(obj.Data, false)));
 
         Guid id = await cmd.ExecuteScalarAsync<Guid>(cancellation).ConfigureAwait(false);
@@ -160,8 +161,8 @@ public class SqlServerStorageArea<TJson> : IStorageArea<TJson>
             ("id", obj.Id),
             ("timestamp", timeStamp),
             ("user", userName),
-            ("data", context.JsonConverter.ToString(obj.Data, false)),
-            ("meta", context.JsonConverter.ToString(obj.Meta, false))
+            ("meta", obj.Meta != null ? context.JsonConverter.ToString(obj.Meta, false) : "{}"),
+            ("data", context.JsonConverter.ToString(obj.Data, false))
             );
 
         using ISqlServerDataReader<StorageObject<TJson>> read = await cmd

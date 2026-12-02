@@ -1,11 +1,6 @@
 ﻿using Dapper;
 using DotJEM.Json.Storage2.SqlServer.Initialization;
-using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.SqlClient;
-using System.Threading;
-using System.Threading.Tasks;
+using Microsoft.Data.SqlClient;
 
 namespace DotJEM.Json.Storage2.SqlServer;
 

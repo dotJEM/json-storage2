@@ -44,7 +44,7 @@
 	<ItemGroup>
 		<PackageReference Include="Dapper" Version="2.1.89" />
 		<PackageReference Include="DotJEM.SourceGen.TemplateGenerator" Version="1.0.21" PrivateAssets="all" />
-		<PackageReference Include="System.Data.SqlClient" Version="4.9.1" />
+		<PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
 	</ItemGroup>
 
 	<ItemGroup>

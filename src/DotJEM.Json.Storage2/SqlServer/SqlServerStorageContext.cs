@@ -1,8 +1,8 @@
 ﻿using System.Collections;
 using System.Data;
-using System.Data.SqlClient;
 using DotJEM.Json.Storage2.Cache;
 using DotJEM.Json.Storage2.SqlServer.Initialization;
+using Microsoft.Data.SqlClient;
 
 namespace DotJEM.Json.Storage2.SqlServer;
 
